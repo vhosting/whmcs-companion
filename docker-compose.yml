@@ -1,0 +1,24 @@
+services:
+    app:
+        container_name: whmcs-companion-app
+        build:
+            context: .
+            dockerfile: ./.docker/Dockerfile
+        ports:
+            - "80:80"
+            - "443:443"
+            - "5173:5173"
+        volumes:
+            - ./:/var/www/html
+            - ./.docker/000-default.conf:/etc/apache2/sites-available/000-default.conf
+            - ./.docker/docker-php-ext-xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+            - ./.docker/php.ini:/usr/local/etc/php/php.ini
+            - /opt/phpstorm-coverage:/opt/phpstorm-coverage
+        networks:
+            - whmcs-companion-network
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+
+networks:
+    whmcs-companion-network:
+        driver: bridge
