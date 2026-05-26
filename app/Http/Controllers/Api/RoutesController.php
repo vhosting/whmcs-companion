@@ -10,14 +10,25 @@ class RoutesController extends Controller
 {
     public function client(Request $request)
     {
+        $request->validate([
+            'uuid' => 'required|string',
+            'email' => 'required|string',
+        ]);
+
         $uuid = $request->input('uuid');
         $email = $request->input('email');
 
-        return DB::connection('whmcs')
+        $user = DB::connection('whmcs')
             ->table('tblclients')
             ->where('uuid', $uuid)
             ->where('email', $email)
             ->first();
+
+        if ($user === null) {
+            return response()->json(['error' => 'Client not found'], 404);
+        }
+
+        return $user;
     }
 
     public function products(string $clientid)
