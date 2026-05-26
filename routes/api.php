@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => CheckApiToken::class, 'as' => 'api.'], function () {
 
-    Route::get('/user', [RoutesController::class, 'user'])->name('user');
-    Route::get('/products/{userid}', [RoutesController::class, 'products'])->name('products');
+    Route::get('/client', [RoutesController::class, 'client'])->name('client');
+    Route::get('/products/{clientid}', [RoutesController::class, 'products'])->name('products');
 
 });

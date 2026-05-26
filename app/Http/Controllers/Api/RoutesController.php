@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class RoutesController extends Controller
 {
-    public function user(Request $request)
+    public function client(Request $request)
     {
         $uuid = $request->input('uuid');
         $email = $request->input('email');
@@ -20,11 +20,11 @@ class RoutesController extends Controller
             ->first();
     }
 
-    public function products(string $userid)
+    public function products(string $clientid)
     {
         return DB::connection('whmcs')
             ->table('tblhosting')
-            ->where('userid', $userid)
+            ->where('userid', $clientid)
             ->get();
     }
 }
