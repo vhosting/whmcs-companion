@@ -31,6 +31,20 @@ class RoutesController extends Controller
         return $user;
     }
 
+    public function clientById(string $id)
+    {
+        $user = DB::connection('whmcs')
+            ->table('tblclients')
+            ->where('id', $id)
+            ->first();
+
+        if ($user === null) {
+            return response()->json(['error' => 'Client not found'], 404);
+        }
+
+        return $user;
+    }
+
     public function products(string $clientid)
     {
         return DB::connection('whmcs')
