@@ -38,4 +38,18 @@ class RoutesController extends Controller
             ->where('userid', $clientid)
             ->get();
     }
+
+    public function product(string $serviceId)
+    {
+        $product = DB::connection('whmcs')
+            ->table('tblhosting')
+            ->where('id', $serviceId)
+            ->first();
+
+        if ($product === null) {
+            return response()->json(['error' => 'Product not found'], 404);
+        }
+
+        return $product;
+    }
 }
